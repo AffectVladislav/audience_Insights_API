@@ -1,18 +1,15 @@
-from fastapi import FastAPI, HTTPException, Query
-from typing import Dict, Any
 import logging
+from fastapi import FastAPI, HTTPException, Query
+from typing import Dict
+
 from .database import db_manager
-from .models import PercentResponse, AudienceRequest
+from .models import PercentResponse
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-app = FastAPI(
-    title="Audience Analytics API",
-    description="API для анализа пересечения аудиторий",
-    version="1.0.0"
-)
+app = FastAPI(title="Audience Analytics API", description="API для анализа пересечения аудиторий")
 
 
 @app.get("/")
@@ -23,8 +20,8 @@ async def root() -> Dict[str, str]:
 
 @app.get("/getPercent", response_model=PercentResponse)
 async def get_percent(
-        audience1: str = Query(..., description="SQL условие для первой аудитории, например: 'Age BETWEEN 18 AND 35'"),
-        audience2: str = Query(..., description="SQL условие для второй аудитории, например: 'Sex = 2 AND Age >= 18'")
+        audience1: str = Query(..., description="SQL условие для первой аудитории"),
+        audience2: str = Query(..., description="SQL условие для второй аудитории")
 ) -> PercentResponse:
     """
     Вычислить процент вхождения второй аудитории в первую на основе средних весов
